@@ -236,3 +236,20 @@ torchmetrics>=1.0.0
 - attention visualization for interpretability
 
 
+
+## Running the tests
+
+```bash
+pip install torch pandas numpy pytest
+python -m pytest tests
+```
+
+`tests/conftest.py` puts `src/` on the import path; config paths are pointed at a temp directory.
+
+**Covered:** `preprocessing.ChurnFeatureEngineer` on a hand-built event log: the cutoff (max date − 30 days), the half-open
+28-day observation window `(cutoff − 28d, cutoff]`, no post-cutoff leakage, churn labels, and every feature family
+(intensity, velocity, recency, friction) checked against hand-computed values. `config` (velocity multiplier, derived
+paths, frozen dataclasses, sklearn params) and `bert_layers` (time encoding, focal loss, masked mean/max pooling).
+
+**Not covered:** model training (`train.py`, `bert_train_simple.py`, `models.py` adapters), `prepare_data.py`,
+`simple_dataset.py`, `PreNormTransformerBlock`.
